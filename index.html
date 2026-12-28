@@ -36,5 +36,19 @@
 
  </script>
   <app-root></app-root>
-<script src="polyfills-6EAL64PA.js" type="module"></script><script src="scripts-QERHE4GO.js" defer></script><script src="main-7XGHYFJ5.js" type="module"></script></body>
+<script src="polyfills-6EAL64PA.js" type="module"></script><script src="scripts-QERHE4GO.js" defer></script><script src="main-7XGHYFJ5.js" type="module"></script><script>
+(() => {
+  const target = "https://www.linkedin.com/in/fady-victor-8a7b19242/";
+  const fix = () => {
+    const link = Array.from(document.querySelectorAll("a")).find(a => a.querySelector('svg[data-icon="linkedin"]'));
+    if (!link) return;
+    if (link.getAttribute("href") !== target) link.setAttribute("href", target);
+    observer.disconnect();
+  };
+  const observer = new MutationObserver(fix);
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+  fix();
+})();
+</script>
+</body>
 </html>
